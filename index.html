@@ -3,60 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Langford的个人主页</title>
+
+    <title>Chanshu Liu - Homepage</title>
+
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/font-awesome/6.0.0/css/all.min.css">
+    <link
+        rel="stylesheet"
+        href="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/font-awesome/6.0.0/css/all.min.css"
+    >
 </head>
+
 <body>
     <header class="profile-card">
         <div class="avatar-container">
-            <img src="img/avatar.jpg" alt="个人头像" class="avatar">
+            <img
+                src="img/avatar.jpg"
+                alt="Chanshu Liu 的个人头像"
+                class="avatar"
+            >
         </div>
-        <h1 class="name">Langford</h1>
-        <p class="bio">飞舞开发者 | 台球爱好者 | 开源灌水者</p>
+
+        <h1 class="name">Chanshu Liu</h1>
+
+        <p class="bio">
+            Sun Yat-sen University｜Computer Science and Technology
+        </p>
+
         <div class="social-links">
-            <a href="https://github.com/LangfordKuo" target="_blank" class="social-link" data-hover-text="前往站长的Github主页">
-                <i class="fab fa-github"></i>
+            <a
+                href="https://github.com/AnonymousParameter"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                data-hover-text="GitHub Homepage"
+            >
+                <i class="fab fa-github" aria-hidden="true"></i>
                 <span>GitHub</span>
             </a>
-            <a href="https://ucany.net" target="_blank" class="social-link" data-hover-text="前往站长的博客">
-                <i class="fas fa-blog"></i>
-                <span>站长博客</span>
+
+            <a
+                href="#education-modal"
+                class="social-link modal-trigger"
+                data-modal-target="education-modal"
+                data-hover-text="Educational Background"
+            >
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                <span>Education</span>
             </a>
-            <a href="#" class="social-link contact-trigger" data-hover-text="发送消息给站长">
-                <i class="fas fa-envelope"></i>
-                <span>联系方式</span>
+
+            <a
+                href="#contact-modal"
+                class="social-link modal-trigger"
+                data-modal-target="contact-modal"
+                data-hover-text="Send message"
+            >
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <span>Contact Information</span>
             </a>
         </div>
     </header>
-    <div class="modal-overlay">
+
+
+    <div
+        class="modal-overlay"
+        id="education-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="education-modal-title"
+        aria-hidden="true"
+    >
         <div class="modal-content">
-            <button class="modal-close">&times;</button>
-            <h3>📬 联系站长</h3>
+            <button
+                type="button"
+                class="modal-close"
+                aria-label="关闭教育背景弹窗"
+            >
+                &times;
+            </button>
+
+            <h2 id="education-modal-title">
+                🎓 Educational Background
+            </h2>
+
             <div class="contact-info">
-                <p><i class="fas fa-envelope"></i> 邮箱：langfordkuo@foxmail.com</p>
-                <p><i class="fab fa-qq"></i> QQ：1244486871</p>
+                <p>
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    B.Sc., Sun Yat-sen University
+                </p>
+
+                <p>
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    M.Sc. Candidate, Sun Yat-sen University
+                </p>
             </div>
         </div>
     </div>
-<script>
-document.querySelector('.contact-trigger').addEventListener('click', (e) => {
-    e.preventDefault();
-    document.querySelector('.modal-overlay').classList.add('active');
-});
 
-document.querySelector('.modal-close').addEventListener('click', () => {
-    document.querySelector('.modal-overlay').classList.remove('active');
-});
 
-document.querySelector('.modal-overlay').addEventListener('click', (e) => {
-    if (e.target === document.querySelector('.modal-overlay')) {
-        document.querySelector('.modal-overlay').classList.remove('active');
-    }
-});
-</script>
-<footer class="site-footer">
-    © 2025 Langford | 京ICP备0000001号-1
-</footer>
+    <div
+        class="modal-overlay"
+        id="contact-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
+        aria-hidden="true"
+    >
+        <div class="modal-content">
+            <button
+                type="button"
+                class="modal-close"
+                aria-label="关闭联系方式弹窗"
+            >
+                &times;
+            </button>
+
+            <h2 id="contact-modal-title">
+                📬 Contact Information
+            </h2>
+
+            <div class="contact-info">
+                <p>
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    Email:
+                    <a href="mailto:liuchsh26@mail2.sysu.edu.cn">
+                        liuchsh26@mail2.sysu.edu.cn
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modalTriggers = document.querySelectorAll('.modal-trigger');
+        const modalOverlays = document.querySelectorAll('.modal-overlay');
+
+
+        function openModal(modal) {
+            if (!modal) {
+                return;
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+
+            const closeButton = modal.querySelector('.modal-close');
+
+            if (closeButton) {
+                closeButton.focus();
+            }
+        }
+
+        function closeModal(modal) {
+            if (!modal) {
+                return;
+            }
+
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+        }
+
+
+        modalTriggers.forEach((trigger) => {
+            trigger.addEventListener('click', (event) => {
+                event.preventDefault();
+
+                const modalId = trigger.dataset.modalTarget;
+                const modal = document.getElementById(modalId);
+
+                openModal(modal);
+            });
+        });
+
+
+        modalOverlays.forEach((overlay) => {
+            const closeButton = overlay.querySelector('.modal-close');
+
+            if (closeButton) {
+                closeButton.addEventListener('click', () => {
+                    closeModal(overlay);
+                });
+            }
+
+
+            overlay.addEventListener('click', (event) => {
+                if (event.target === overlay) {
+                    closeModal(overlay);
+                }
+            });
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') {
+                return;
+            }
+
+            const activeModal = document.querySelector(
+                '.modal-overlay.active'
+            );
+
+            closeModal(activeModal);
+        });
+    </script>
 </body>
 </html>
